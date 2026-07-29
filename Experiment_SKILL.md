@@ -1,251 +1,255 @@
 ---
 name: experiment-design
-description: "Design and run experiments that prove a claim, given an existing idea and baseline. Use when an AI research agent needs to: (1) turn an idea into a concrete implementation plan across five layers (task / data / model / learning / inference), (2) build a claim-experiment matrix so every claim is backed by a controlled experiment, (3) design ablations that isolate each module's true contribution, (4) reproduce other baselines under a unified metric and aligned data loading for fair comparison, or (5) debug experiments that do not work via good/bad-case analysis and first-principles reasoning. Produces experiment specs, ablation plans, comparison protocols, and debugging playbooks. End goal: experiments must prove your viewpoint AND bring understanding of the problem — reaching SOTA is not enough; systematic insights and technical novelty are required."
+description: "根据现有 idea 和 baseline 设计实验：如何实现、如何证明论点、如何在同一指标下复现其他 baseline 做公平对比。当 AI 研究智能体需要：(1) 把 idea 转成五层（任务/数据/模型/学习/推理）的具体实现计划，(2) 构建 claim-实验矩阵让每个 claim 都有受控实验支撑，(3) 设计消融实验隔离每个模块的真实贡献，(4) 在统一指标和对齐数据加载下复现其他 baseline 做公平对比，或 (5) 实验不 work 时通过 good/bad case 分析和第一性原理推理来调试时使用。产出实验规格、消融计划、对比协议和调试手册。最终目标：实验必须证明你的观点并带来对问题的理解——达到 SOTA 不够，还需要技术创新点和系统性 insight。所有输出使用简体中文。"
 ---
 
-# Experiment Design Skill
+# 实验设计 Skill
 
-## Overview
+## 概述
 
-Use this skill to turn an idea into a rigorous experiment program. The skill operates on a simple principle: **experiments must prove your viewpoint and bring understanding of the problem.** Reaching SOTA by itself is not enough — you also need a technical innovation point and systematic insights. If the direction is correct, you can start drafting the paper to organize your thinking and stress-test correctness.
+用这个 skill 把一个 idea 变成严谨的实验方案。本 skill 遵循一个简单原则：**实验必须证明你的观点并带来对问题的理解。** 仅仅达到 SOTA 不够——你还需要技术创新点和系统性 insight。当方案方向正确时，就可以开始尝试写 paper 来整理思路并验证正确性。
 
-An experiment program has three jobs:
+实验方案有三件事要做：
 
-1. **Prove the claim**: every claim maps to a controlled experiment that removes alternative explanations.
-2. **Reproduce fairly**: every baseline runs under the same metric, the same data loading, and the same I/O interface as your method.
-3. **Generate understanding**: ablations and case analysis explain *why* the method works (or does not), not just *that* it works.
+1. **证明论点**：每个 claim 都映射到一个能排除替代解释的受控实验。
+2. **公平复现**：每个 baseline 都在和你的方法相同的指标、相同的数据加载、相同的 I/O 接口下运行。
+3. **产生理解**：消融和 case 分析解释方法*为什么* work（或不 work），而不只是*它* work 了。
 
-## Operating Modes
+**语言规则：所有输出使用简体中文。** 专有名词（方法名、数据集名、指标名、模块名等）可保留英文原文，其余一律中文。
 
-Choose the smallest mode that satisfies the request.
+## 操作模式
 
-1. **Experiment Design**: Given an idea + baseline, produce the full experiment plan — five-layer spec, claim-experiment matrix, ablation plan, comparison protocol. No code yet.
-2. **Baseline Reproduction**: Reproduce one or more baselines under a unified metric and aligned data loading for fair comparison. Produce a reproduction report with matched metrics.
-3. **Experiment Debugging**: When experiments do not work, diagnose via good/bad-case analysis, data-difference investigation, and first-principles reasoning. Produce a diagnosis + next-step plan.
-4. **Full Cycle**: Design → implement → debug → ablation → comparison → insight extraction. End-to-end. Used when the user wants the complete experimental arc.
+选择能满足请求的最小模式。
 
-Default: **Experiment Design**. Switch to Full Cycle only when the user asks to also implement and run.
+1. **实验设计**：给定 idea + baseline，产出完整实验计划——五层规格、claim-实验矩阵、消融计划、对比协议。尚不写代码。
+2. **Baseline 复现**：在统一指标和对齐数据加载下复现一个或多个 baseline 做公平对比。产出含对齐指标的复现报告。
+3. **实验调试**：实验不 work 时，通过 good/bad case 分析、数据差异调查和第一性原理推理来诊断。产出诊断 + 下一步计划。
+4. **完整周期**：设计 → 实现 → 调试 → 消融 → 对比 → 提取 insight。端到端。当用户要求连实现带跑时使用。
 
-## Core Workflow
+默认：**实验设计**。只有当用户要求也实现并运行时才切换到完整周期。
 
-### 1. Intake
+## 核心流程
 
-Before designing, establish the ground truth:
+### 1. 摄入
 
-- What is the idea / claim in one sentence?
-- What is the baseline, and why does the existing approach fall short? (Study *why* the baseline fails, not just that it scores lower.)
-- What is the current SOTA on this task, and what factors plausibly contribute to its performance? Borrow the valuable parts from other papers rather than reinventing.
-- What is the target venue / level? (This sets how much rigor is expected.)
+设计之前先确立基本面：
 
-### 2. Five-Layer Specification
+- 一句话说清 idea / claim 是什么？
+- baseline 是什么？现有方案为什么不行？（研究 baseline *为什么*失败，而不只是它分数更低。）
+- 这个任务目前的 SOTA 进展如何？哪些因素可能对结果有贡献？借鉴其他论文中有价值的部分，而不是重新造轮子。
+- 目标会议 / 级别是什么？（这决定需要多严谨。）
 
-An experiment is not runnable until all five layers are specified. For each layer, answer the questions — do not leave any blank.
+### 2. 五层规格
 
-#### Layer 1 — Task (任务层)
-- What task are you actually solving?
-- What is the evaluation metric? Is it the right metric, or does it reward a shortcut?
-- Does the metric capture the claimed capability, or could a method game it?
+实验在五层全部明确之前不可运行。逐层回答问题——不留空白。
 
-#### Layer 2 — Data (数据层)
-- Where does the data come from? How is it cleaned, sampled, and labeled? How is a batch formed?
-- What does a raw sample look like?
-- What is *one* sample?
-- At what granularity do you sample during training? Frame / clip / sequence / sample-pair?
-- Is the label given directly, or does it need to be constructed?
-- Is there positive/negative imbalance?
-- Is the input length the same at training and inference time?
-- At which layer is data augmentation applied?
+#### 第一层 —— 任务层
+- 你到底在解决什么任务？
+- 评价指标是什么？这个指标对不对？会不会奖励某种 shortcut？
+- 指标是否捕捉到了声称的能力，还是方法能钻空子刷分？
 
-#### Layer 3 — Model (模型层)
-- What is the backbone? What are the input and output tensors? How do intermediate features flow?
-- What is the simplest possible baseline?
-- What is the input tensor shape?
-- What does the backbone output?
-- What do the temporal / fusion / decoder modules each do?
-- What does the final head output?
-- What is the necessity of *each* module? (Every module must justify its existence by a failure mode it addresses, not just "it improves performance.")
+#### 第二层 —— 数据层
+- 数据从哪来？怎么清洗、怎么采样、怎么构造 label、怎么做 batch？
+- 原始数据长什么样？
+- 一个 sample 是什么？
+- 训练时按什么粒度取样？帧、片段、序列、样本对？
+- label 是直接给的，还是需要构造？
+- 是否存在正负样本不平衡？
+- 训练和推理时输入长度是否一致？
+- 数据增强做在哪一层？
 
-#### Layer 4 — Learning (学习层)
-- How is the loss designed? Where does supervision come from? What constraints or auxiliary tasks exist during training?
-- What is the main loss?
-- Is an auxiliary loss needed?
-- Which supervisions are strong supervision, and which are pseudo-labels / self-supervision / constraints?
-- Where is the risk of training instability?
-- How are positive/negative samples, temporal pairs, pairs, and hard samples sampled?
+#### 第三层 —— 模型层
+- 主干网络是什么？输入输出张量是什么？中间特征怎么流动？
+- baseline 用什么最简单？
+- 输入 tensor shape 是什么？
+- backbone 输出什么？
+- temporal / fusion / decoder 模块分别负责什么？
+- 最终 head 输出什么？
+- *每个*模块存在的必要性是什么？（每个模块必须由它解决的 failure mode 来证明存在的理由，不能只是"提了点"。）
 
-#### Layer 5 — Inference (推理层)
-- How is the model used at test time? Is post-processing, caching, sliding window, thresholding, decoding, or re-ranking needed?
-- Is the inference input the same as the training input?
-- Is a sliding window needed?
-- Is temporal smoothing needed?
-- Is threshold search needed?
-- Is post-processing needed to convert raw output to the final result?
+#### 第四层 —— 学习层
+- loss 怎么设计？监督从哪来？训练时有哪些约束或辅助任务？
+- 主 loss 是什么？
+- 是否需要 auxiliary loss？
+- 哪些监督是强监督，哪些是伪标签、自监督、约束？
+- 训练不稳定的风险在哪？
+- 正负样本、时序对、pair、hard sample 怎么采？
 
-### 3. Claim-Experiment Matrix
+#### 第五层 —— 推理层
+- 测试时怎么用？是否需要后处理、缓存、滑窗、阈值、解码、重排序？
+- 推理时输入和训练时一样吗？
+- 是否需要滑窗？
+- 是否需要 temporal smoothing？
+- 是否需要阈值搜索？
+- 是否需要后处理把原始输出转成最终结果？
 
-Every claim must map to an experiment that proves it, and every experiment must have an interpretation if it fails. Many problems are really math problems (how to optimize / how to converge fast) — the experiment must prove your viewpoint and bring understanding.
+### 3. Claim-实验矩阵
 
-| Claim | Experiment that proves it | Alternative explanation to exclude | Control variable |
+每个 claim 必须映射到一个证明它的实验，每个实验也必须有"如果失败该如何解读"的预案。很多时候问题是一个数学问题（怎么 optimization / 快速收敛）——实验一定要证明你的观点并带来对问题的理解。
+
+| Claim | 证明它的实验 | 要排除的替代解释 | 控制变量 |
 |---|---|---|---|
 | | | | |
 
-If the matrix has a claim with no experiment, the claim is unsupported. If an experiment has no interpretation for failure, it is not diagnostic.
+矩阵里有 claim 却没有对应实验，这个 claim 就是站不住的。有实验却没有失败解读预案，这个实验就不是诊断性的。
 
-**When experiments are not enough**, introduce one more variable into the potential assumptions (you may have defaulted some assumptions that are not actually true).
+**实验不够时**，可以为潜在假设中多引入一个变量（你可能默认了一些假设但这些假设不一定对）。
 
-Example chain:
-> Semantic conflict is too large → generation quality drops.
-> → Reduce semantic conflict / manifest the conflict in text and image modalities / reduce the conflict in the image modality.
-> Each iteration of this variable-manipulation loop adds value.
+示例链：
+> 面临语意矛盾过大导致生成效果不佳。
+> → 减少语意矛盾 / 在文本、图片模态中体现这个矛盾 / 在图像模态减少这个矛盾。
+> 这个变量操纵循环每迭代一次就有价值。
 
-Then test broader data-type combinations and evaluation methods.
+然后测试更广泛的数据类型组合以及评估方式。
 
-### 4. Ablation Design
+### 4. 消融设计
 
-Bad ablation: "remove A → drop 1 pt, remove B → drop 2 pt, therefore each works."
+坏消融："去掉 A → 掉 1 分，去掉 B → 掉 2 分，所以每个模块都有效。"
 
-Good ablation:
-- Fix backbone, data, prompt, and retrieval. Change only the claimed key variable.
-- Use random labels, shuffled evidence, single-evidence samples, or conflict-free samples to test whether the explanation still holds.
-- Find the best configuration, but more importantly verify the *rationale* — why the method works or does not.
-- Each module's true meaning must be tested by a single comparable experiment.
+好消融：
+- 固定 backbone、数据、prompt、retrieval。只改变声称的关键变量。
+- 用随机标签、打乱的证据、单证据样本、无冲突样本来测试解释是否还成立。
+- 找到最佳配置，但更重要的是验证 *rationale*——方案 work 或不 work 的原因。
+- 每个模块的真正意义必须由一个可对比的单一实验来检验。
 
-Required ablation roles:
-1. **Module necessity**: does each module address a failure mode, or does it exist only because it lifts the score?
-2. **Variable isolation**: change only the claimed variable; hold everything else fixed.
-3. **Alternative-explanation exclusion**: could the gain come from more parameters, a stronger backbone, cleaner data, better prompts, or a changed evaluation setting?
-4. **Best configuration**: sweep to find the optimal setting — but report the sweep, not just the cherry-picked best.
+必备消融角色：
+1. **模块必要性**：每个模块是否针对一个 failure mode，还是只因为提分才存在？
+2. **变量隔离**：只改变声称的变量，其余全部固定。
+3. **替代解释排除**：提分会不会来自更多参数、更强 backbone、更干净的数据、更好的 prompt、或改变的评测设置？
+4. **最佳配置**：扫描找最优设置——但要报告整个扫描过程，不能只报挑出来的最佳点。
 
-### 5. Fair Comparison Protocol (对比实验基本流程)
+### 5. 公平对比协议（对比实验基本流程）
 
-Fairness is non-negotiable. A reviewer will reject a paper whose baselines were run under different conditions.
+公平不可妥协。审稿人会拒掉那些 baseline 在不同条件下运行的论文。
 
-#### Step 1 — Unify the evaluation metric
-- All baselines and your method must use the *exact same* metric.
-- Classification → ACC; segmentation → IoU; text → ROUGE / BERTScore; etc.
-- If a baseline's original paper used a different metric, implement an extra copy of the evaluation so it matches yours. Do not trust the baseline's self-reported number under a different metric.
+#### 第一步 —— 统一评估指标
+- 所有 baseline 和你的方法必须使用*完全相同*的指标。
+- 分类任务用 ACC，分割任务用 IoU，文本任务用 ROUGE / BERTScore 等。
+- 如果 baseline 原始论文用了不同指标，要额外实现一份评测，保证和你的一致。不要信 baseline 在不同指标下的自报数字。
 
-#### Step 2 — Align dataset loading
-- Dataset splits (train / val / test), preprocessing (resize, normalization, tokenization), and mask generation must be *completely identical* across all methods.
-- If a baseline's code defaults to a different split, rewrite the data-loading part to ensure fairness.
-- Clearly document which baselines are **official implementations** (author-released) vs **your reproductions** (flag this explicitly).
+#### 第二步 —— 对齐数据集加载方式
+- 数据集划分（train/val/test split）、预处理方式（resize、归一化、tokenize）、mask 生成方式等必须*完全一致*。
+- 如果 baseline 代码默认有不同的数据划分，必须重写数据加载部分，确保公平。
+- 写清楚哪些 baseline 是**官方实现**（作者开源）vs **你复现的实现**（需特别说明）。
 
-#### Step 3 — Align model I/O
-- Some baselines do not natively support pixel-level / region-level tasks. Modify their data interface so they can output predictions, then evaluate with your metric.
-- For models with no mask output, add a simple head (e.g., SAM + LLM) as an "augmented baseline" — and disclose the augmentation.
+#### 第三步 —— 模型输入输出对齐
+- 有些 baseline 原本不支持像素级/区域级任务，你需要修改数据接口，让它能输出预测结果，再用你的指标评估。
+- 对于没有 mask 输出的模型，可以加简单的头（比如 SAM+LLM）作为"增强 baseline"——并披露这个增强。
 
-### 6. Debugging Playbook (when experiments do not work)
+### 6. 调试手册（实验不 work 时）
 
-When results are bad:
+结果不好的时候：
 
-1. **Look at good and bad cases first.** Study the data difference to find the cause — for example, add a mask and re-check.
-2. **If everything is bad**, read papers for better algorithms and reason from first principles about *why* it does not work. Do not keep blindly tuning.
-3. **Even at SOTA**, you still need a technical innovation point and systematic insights. SOTA alone is not a contribution.
+1. **先看 good、bad case。** 研究数据差异找原因——比方说加入 mask 再看。
+2. **如果都 bad**，看论文找好的算法，基于第一性原理思考*为什么*不 work。不要盲目调参。
+3. **即便达到了 SOTA**，也需要有技术上创新点以及提供系统性的 insights。SOTA 本身不是贡献。
 
-When the direction is correct, start drafting the paper to organize your thinking and verify correctness. The act of writing exposes holes in the experiment plan.
+当方案方向正确就可以开始尝试写 paper 整理自己的思路并思考正确性。写的过程会暴露实验计划的漏洞。
 
-Standard debugging checklist:
-- baseline: study *why* the existing approach does not work
-- ablation study: find the best configuration
-- rationale verification: the reason the approach works (or does not)
-- what other experiments are still needed → contribution, motivation, innovation
+标准调试清单：
+- baseline：研究现有方案*为什么*不行
+- ablation study：找到最佳配置
+- rationale verification：方案 work or not 的原因
+- 思考还需要哪些实验 → contribution、motivation、innovation
 
-### 7. Insight Extraction
+### 7. 提取 Insight
 
-After the experiments run, extract understanding, not just numbers:
+实验跑完后，提取的是理解，不只是数字：
 
-- Which module is the most important — the one that lifts the score most?
-- Does the highest-gain module match the claimed novelty? If the novelty is "evidence composition" but the gain comes from a stronger retriever, the story is misaligned.
-- What does *each* experiment prove? Map each table/figure back to a claim.
-- What systematic insight does the field gain — even if the method were removed, what understanding remains?
+- 哪个模块最重要——提分最多的那个？
+- 提分最多的模块和声称的创新点是否匹配？若创新点是"证据组合"但提分来自更强的 retriever，故事就是错位的。
+- *每个*实验证明了什么？把每张表/每张图映射回一个 claim。
+- 领域能获得什么系统性 insight——即使把方法拿掉，还有什么理解留了下来？
 
-## Output Templates
+## 输出模板
 
-### Experiment Design output
+### 实验设计输出
 
 ```
-# Experiment Plan: <Idea / Claim>
+# 实验计划：<Idea / Claim>
 
-## 1. Intake
-- Claim (one sentence):
-- Baseline and why it falls short:
-- SOTA landscape:
-- Target venue:
+## 1. 摄入
+- Claim（一句话）：
+- Baseline 及其不足：
+- SOTA 格局：
+- 目标会议：
 
-## 2. Five-Layer Spec
-### Task layer
-### Data layer
-### Model layer
-### Learning layer
-### Inference layer
+## 2. 五层规格
+### 任务层
+### 数据层
+### 模型层
+### 学习层
+### 推理层
 
-## 3. Claim-Experiment Matrix
-| Claim | Experiment | Alternative explanation excluded | Control variable |
+## 3. Claim-实验矩阵
+| Claim | 实验 | 排除的替代解释 | 控制变量 |
 |---|---|---|---|
 
-## 4. Ablation Plan
-- Module necessity tests:
-- Variable isolation tests:
-- Alternative-explanation exclusions:
-- Best-configuration sweep:
+## 4. 消融计划
+- 模块必要性测试：
+- 变量隔离测试：
+- 替代解释排除：
+- 最佳配置扫描：
 
-## 5. Fair Comparison Protocol
-- Unified metric:
-- Data-loading alignment notes:
-- Baseline I/O alignment notes:
-- Baseline inventory (official vs reproduced):
+## 5. 公平对比协议
+- 统一指标：
+- 数据加载对齐说明：
+- Baseline I/O 对齐说明：
+- Baseline 清单（官方 vs 复现）：
 
-## 6. Debugging Watchpoints
-- Likely failure modes:
-- First diagnostic to run if it breaks:
+## 6. 调试关注点
+- 可能的失败模式：
+- 不 work 时先跑的诊断：
 
-## 7. Insight Goals
-- What understanding should remain even if the method is removed?
+## 7. Insight 目标
+- 即使把方法拿掉，还应留下什么理解？
 ```
 
-### Baseline Reproduction output
+### Baseline 复现输出
 
 ```
-# Baseline Reproduction Report: <Baseline Name>
+# Baseline 复现报告：<Baseline 名称>
 
-## Metric alignment
-- Unified metric used:
-- Discrepancy vs original paper:
+## 指标对齐
+- 使用的统一指标：
+- 与原论文的差异：
 
-## Data alignment
-- Split:
-- Preprocessing:
-- Mask generation:
+## 数据对齐
+- 划分：
+- 预处理：
+- Mask 生成：
 
-## I/O alignment
-- Modifications made to interface the baseline:
-- Augmented-baseline disclosures (if any):
+## I/O 对齐
+- 为接口化 baseline 做的修改：
+- 增强 baseline 披露（如有）：
 
-## Reproduced results
-| Method | Metric (original paper) | Metric (our unified eval) | Notes |
+## 复现结果
+| 方法 | 指标（原论文） | 指标（我们的统一评测） | 备注 |
 |---|---|---|---|
 
-## Fairness checklist
-- [ ] Same split as proposed method
-- [ ] Same preprocessing
-- [ ] Same metric implementation
-- [ ] Same compute / tuning effort disclosed
+## 公平性清单
+- [ ] 与提出方法使用相同划分
+- [ ] 相同预处理
+- [ ] 相同指标实现
+- [ ] 已披露算力 / 调参投入是否一致
 ```
 
-## Output Style
+## 输出风格
 
-- Be concrete and runnable. Tensor shapes, loss formulas, sampling granularity, and metric implementations must be explicit — not "use a standard pipeline."
-- Every module's necessity must be tied to a failure mode and a test, not to a score bump.
-- For the comparison protocol, state the alignment facts (split, preprocessing, metric, compute) explicitly. Vague "we used the same setting" is unacceptable.
-- When debugging, lead with the diagnostic (good/bad-case analysis), not with a fix. Understand before patching.
+- 具体且可运行。tensor shape、loss 公式、采样粒度、指标实现都要写清——不能"用标准流程"一笔带过。
+- 每个模块的必要性必须绑到一个 failure mode 和一个测试，而不是一个提分数字。
+- 对比协议中，对齐事实（划分、预处理、指标、算力）要显式陈述。模糊的"我们用了相同设置"不可接受。
+- 调试时先上诊断（good/bad case 分析），再上修复。先理解再打补丁。
+- **全部输出使用简体中文。** 专有名词可保留英文原文，其余一律中文。
 
-## Anti-patterns (do NOT do these)
+## 反模式（不要做这些）
 
-- Designing ablations that only delete modules ("remove A → drop 1pt") without controlling variables or excluding alternative explanations.
-- Reproducing baselines under a different metric / split / preprocessing than your method and calling the comparison fair.
-- Trusting a baseline's self-reported number under a different metric instead of re-evaluating it yourself.
-- Hiding which baselines are official implementations vs your reproductions.
-- Declaring victory at SOTA without a technical innovation point or systematic insight.
-- Tuning blindly when experiments fail instead of diagnosing via good/bad cases and first-principles reasoning.
-- Leaving a claim in the matrix with no corresponding experiment.
-- Adding a module that can only be justified by "it improves performance" with no failure-mode rationale.
+- 设计只删模块的消融（"去掉 A → 掉 1 分"）却不控制变量或排除替代解释。
+- 在和你的方法不同的指标 / 划分 / 预处理下复现 baseline 却称之为公平对比。
+- 信 baseline 在不同指标下的自报数字，而不自己重新评测。
+- 隐瞒哪些 baseline 是官方实现、哪些是你的复现。
+- 达到 SOTA 就宣布胜利，却没有技术创新点或系统性 insight。
+- 实验失败时盲目调参，而不是通过 good/bad case 和第一性原理来诊断。
+- 矩阵里有 claim 却没有对应实验。
+- 加一个只能用"提了点"来证明的模块，却没有 failure mode 理由。
+- **用英文输出。** 本 skill 的所有实验计划、矩阵、报告一律使用简体中文。
