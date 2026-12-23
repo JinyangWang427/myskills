@@ -20,6 +20,10 @@
 
 若 PaperGallery 搜索无结果，尝试更宽泛的关键词或换来源。
 
+### 来源 1b — [TopConf Gallery](https://topconf-paper-figure-gallery.cn/)（[仓库](https://github.com/qwdwqfwq/topconf-paper-figure-gallery)）
+
+Teaser、图形摘要和方法总览优先查此库。按会议、年份、关键词筛选，附原论文和参考图链接，说明可借鉴的构图或配色。
+
 ### 来源 2 — 优秀论文绘图合集
 
 **ACL 2025 优秀绘图**：https://github.com/Mondrian-He/awesome-acl-2025-artist?tab=readme-ov-file

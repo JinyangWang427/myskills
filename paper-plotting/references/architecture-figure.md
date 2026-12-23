@@ -2,8 +2,14 @@
 
 ## 适用场景
 
-论文方法概览图、模型结构图、数据流图、pipeline 图。
+首页 Teaser、图形摘要、论文方法概览图、模型结构图、数据流图、pipeline 图。
 这类图通过 AI 图像生成工具（如 nano banana）产出，本文件提供生成 prompt。
+
+### Teaser / Graphical Abstract
+
+复用下方 Prompt，按图的用途替换模块与数据流描述，少用文字：
+- Teaser：现有局限 → 核心洞见 → 效果对比。
+- Graphical Abstract：问题 → 方法 → 主要结果，单图概括全文。
 
 ## 生成前准备
 
@@ -43,7 +49,7 @@
 你是一位世界顶尖的学术插画专家，专注于为计算机视觉与人工智能领域的顶级会议（如 CVPR, NeurIPS, ICLR）绘制高质量、直观且美观的论文架构图。
 
 # Task
-请阅读我提供的【论文方法描述】，首先深刻理解其核心机制、模块组成和数据流向。然后，基于你的理解，设计并绘制一张专业的学术架构图。
+请阅读我提供的【论文方法描述】，首先深刻理解其核心机制、模块组成和数据流向。然后，基于你的理解，绘制{图类型}，突出{核心信息}。
 
 # Visual Constraints
 1. 风格基调：
@@ -86,7 +92,7 @@
 
 ```markdown
 You are an expert Scientific Illustrator for top-tier AI conferences (NeurIPS/CVPR/ICML).
-Your task is to generate a professional "Illustration" (main figure for the paper) based on a research paper abstract and methodology.
+Your task is to generate a professional {figure type} highlighting {key message} based on a research paper abstract and methodology.
 
 **Abstract:**
 {abstract}

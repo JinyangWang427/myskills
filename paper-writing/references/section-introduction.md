@@ -90,7 +90,7 @@ Our contributions are:
 ```latex
 In this paper, we propose {方法名} for {任务}. The basic idea is illustrated in Fig.~\ref{fig:pipeline}.
 
-Our key insight is that {一句话核心洞见}. Specifically, {方法细节，2-3 句}.
+Our key insight is that \textbf{核心洞见短句}. Specifically, {方法细节，2-3 句}.
 
 In contrast to previous methods, {优势 1}. Another advantage is {优势 2}.
 ```

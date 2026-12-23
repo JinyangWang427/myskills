@@ -1,6 +1,6 @@
 ---
 name: paper-plotting
-description: "论文绘图 skill：接收用户的大致绘图需求，执行搜索调研→匹配参考图链接→完成绘图的完整工作流。覆盖两类图：(1) 架构/流程图——通过 AI 图像生成 prompt 产出顶会风格插图；(2) 实验结果图——通过 Python 代码（matplotlib/seaborn）产出可复现的学术图表。内置绘图搜索引擎、优秀论文参考库、图表类型推荐、配色规范和标题生成。所有分析使用简体中文，图中文字使用英文。"
+description: "论文绘图 skill：搜索→匹配参考图链接→绘图。覆盖两类图：(1) 架构/流程图（含 Teaser、Graphical Abstract）——通过 AI 图像生成 prompt 产出顶会风格插图；(2) 实验结果图——通过 Python 代码（matplotlib/seaborn）产出可复现的学术图表。内置绘图搜索引擎、优秀论文参考库、图表类型推荐、配色规范和标题生成。所有分析使用简体中文，图中文字使用英文。"
 version: 1.0.0
 ---
 
@@ -15,7 +15,7 @@ version: 1.0.0
 ```
 
 覆盖两类论文图：
-1. **架构/流程图（Architecture / Pipeline Figure）**：方法概览图、模型结构图、数据流图。通过 AI 图像生成 prompt 产出顶会风格插图。
+1. **架构/流程图（Architecture / Pipeline Figure）**：首页 Teaser、图形摘要、方法概览图、模型结构图、数据流图。通过 AI 图像生成 prompt 产出顶会风格插图。
 2. **实验结果图（Experiment Plot）**：性能对比、消融、趋势、分布等。通过 Python 代码产出可复现的学术图表。
 
 **语言规则**：分析与交流使用简体中文；图中所有文字使用英文（遵循顶会规范）。
@@ -32,7 +32,7 @@ version: 1.0.0
 
 | 项目 | 内容 |
 |------|------|
-| 图类型 | {架构图 / 实验图 / 不确定} |
+| 图类型 | {架构图（含 Teaser、图形摘要） / 实验图 / 不确定} |
 | 核心内容 | {一句话：这张图要表达什么} |
 | 数据来源 | {用户提供了什么：论文摘要/方法描述/实验数据CSV/截图等} |
 | 目标会议 | {CVPR/NeurIPS/ICML/ACL/其他——影响风格} |
@@ -48,7 +48,7 @@ version: 1.0.0
 搜索匹配的参考图，提供链接。详见 `references/search-workflow.md`。
 
 搜索来源（按优先级）：
-1. **PaperGallery 绘图搜索引擎** — 按关键词搜索已收录的论文图
+1. **PaperGallery / TopConf Gallery** — 搜索论文图与主图布局
 2. **awesome-acl-2025-artist / awesome-emnlp-2025-artist** — 历年优秀绘图合集
 3. **web_search** — 搜索特定图表类型的最佳实践和示例
 

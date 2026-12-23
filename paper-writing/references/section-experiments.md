@@ -31,12 +31,12 @@
 ### 4.2 Main Results
 
 - 结果表格（最优加粗，次优下划线）
-- **含具体数字的文字分析**：不能只说"我们的方法最好"
+- **含具体数字的文字分析**：可加粗关键发现或核心分数，二选一
 - **原因解释**：为什么好？哪个机制起了作用？
 
 ```latex
 Table~1 compares our method with {N} baselines on {M} datasets.
-{方法名} outperforms the best baseline by {X.X}\% on {数据集A}
+{方法名} outperforms the best baseline by \textbf{X.X\%} on {数据集A}
 and {Y.Y}\% on {数据集B}. The gain is larger on {数据集B}
 because {原因——对应方法的某个机制}.
 ```
@@ -67,7 +67,7 @@ indicating that {为什么原设计更好}.
 - 所有数字从用户输入取得
 - 禁止捏造
 - 用户未提供的标 `[待补充：需要 X 实验]`
-- 表格用 booktabs 风格，无竖线，最优加粗
+- 表格用 booktabs，无竖线，按 ↑/↓ 判优。模板允许时可用 xcolor（table）给 Ours 行加浅色底
 
 ## 反 AI 痕迹自检
 
@@ -86,14 +86,16 @@ indicating that {为什么原设计更好}.
 \caption{Comparison on {N} datasets. Best in \textbf{bold},
 second best \underline{underlined}.}
 \label{tab:main}
-\begin{tabular}{lccc}
+\begin{tabular}{lrrr}
 \toprule
-Method & Dataset A & Dataset B & Dataset C \\
+Method & Acc.$\uparrow$ & F1$\uparrow$ & Error$\downarrow$ \\
 \midrule
-Baseline-1 [ref]    & 72.3 & 68.5 & 75.1 \\
-Baseline-2 [ref]    & \underline{74.1} & 70.2 & 76.8 \\
-Baseline-3 [ref]    & 73.9 & \underline{71.0} & \underline{77.2} \\
-\textbf{Ours}       & \textbf{76.5} & \textbf{73.8} & \textbf{79.4} \\
+Baseline A & 72.3 & 68.5 & 12.5 \\
+Baseline B & \underline{74.1} & 70.2 & \textbf{9.1} \\
+Baseline C & 73.9 & \underline{71.0} & 10.3 \\
+\midrule
+\rowcolor{blue!6}
+\textbf{Ours} & \textbf{76.5} & \textbf{73.8} & \underline{9.5} \\
 \bottomrule
 \end{tabular}
 \end{table}

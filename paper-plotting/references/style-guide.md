@@ -117,25 +117,28 @@ COLORS = [
 
 ## 表格规范
 
-1. **booktabs 风格**：无竖线，只有三横线（toprule / midrule / bottomrule）
-2. **最优加粗**：每列最优值加粗
+1. **booktabs 风格**：无竖线，用 midrule 分组
+2. **最优加粗**：按指标 ↑/↓ 加粗每列最优值
 3. **次优下划线**：次优值下划线（可选）
 4. **对齐**：数值右对齐，文本左对齐
 5. **数字精度**：统一小数位数（通常 1-2 位）
 
-LaTeX 示例：
+模板允许时用 xcolor（table）给 Ours 行加浅色底。
 ```latex
 \begin{table}[t]
 \centering
 \caption{...}
 \label{tab:...}
-\begin{tabular}{lccc}
+\begin{tabular}{lrrr}
 \toprule
-Method & Dataset 1 & Dataset 2 & Dataset 3 \\
+Method & Acc.$\uparrow$ & F1$\uparrow$ & Error$\downarrow$ \\
 \midrule
-Baseline & 72.3 & 68.5 & 75.1 \\
-Method A & 74.1 & 70.2 & 76.8 \\
-\textbf{Ours} & \textbf{76.5} & \textbf{73.8} & \textbf{79.4} \\
+Baseline A & 72.3 & 68.5 & 12.5 \\
+Baseline B & \underline{74.1} & 70.2 & \textbf{9.1} \\
+Baseline C & 73.9 & \underline{71.0} & 10.3 \\
+\midrule
+\rowcolor{blue!6}
+\textbf{Ours} & \textbf{76.5} & \textbf{73.8} & \underline{9.5} \\
 \bottomrule
 \end{tabular}
 \end{table}
